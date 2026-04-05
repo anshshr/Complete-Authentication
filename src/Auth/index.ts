@@ -10,6 +10,7 @@ import SessionModel from "../models/session.model.js";
 import sendEmail from "../utils/gmail.js";
 import generateOTP from "../utils/otp-generator.js";
 import OTPModel from "../models/otp.model.js";
+import { rateLimiter } from "../utils/rate-limiter.js";
 
 const app = express();
 
@@ -17,6 +18,7 @@ connection();
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
+app.use(rateLimiter);
 
 app.get("/", (req, res) => {
   res.send("server is running fine");
